@@ -1,0 +1,22 @@
+{
+  "name": "retrofitdelta",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "format": "prettier --write src/*.ts src/*.tsx src/*.css src/*.html build.mjs package.json tsconfig.json"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "lucide-react": "0.552.0",
+    "@fontsource-variable/inter": "5.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "typescript": "5.9.3",
+    "esbuild": "0.25.12",
+    "prettier": "3.6.2"
+  }
+}

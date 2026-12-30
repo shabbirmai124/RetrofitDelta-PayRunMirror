@@ -1,0 +1,11 @@
+{
+  "productName": "RetrofitDelta",
+  "version": "1.0.0",
+  "identifier": "org.retrofitdelta.desktop",
+  "app": {
+    "windows": []
+  },
+  "bundle": {
+    "active": false
+  }
+}

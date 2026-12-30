@@ -1,0 +1,11 @@
+{
+  "productName": "PayRunMirror",
+  "version": "1.0.0",
+  "identifier": "app.payrunmirror.local",
+  "app": {
+    "windows": []
+  },
+  "bundle": {
+    "active": false
+  }
+}

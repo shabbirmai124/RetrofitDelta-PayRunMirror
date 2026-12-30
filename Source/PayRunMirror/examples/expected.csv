@@ -1,0 +1,241 @@
+employee,rule
+E00001,Missing payment
+E00002,Duplicate record
+E00003,Overtime
+E00003,Net pay
+E00003,Parallel overtime
+E00003,Parallel net
+E00004,Bonus
+E00004,Net pay
+E00004,Parallel bonus
+E00004,Parallel net
+E00005,Deduction
+E00005,Net pay
+E00005,Parallel deduction
+E00005,Parallel net
+E00006,Base pay
+E00006,Net pay
+E00006,Parallel base
+E00006,Parallel net
+E00007,Leave balance
+E00007,Parallel leave
+E00008,Arithmetic
+E00008,Net pay
+E00008,Parallel net
+E00009,Salary variation
+E01001,Missing payment
+E01002,Duplicate record
+E01003,Overtime
+E01003,Net pay
+E01003,Parallel overtime
+E01003,Parallel net
+E01004,Bonus
+E01004,Net pay
+E01004,Parallel bonus
+E01004,Parallel net
+E01005,Deduction
+E01005,Net pay
+E01005,Parallel deduction
+E01005,Parallel net
+E01006,Base pay
+E01006,Net pay
+E01006,Parallel base
+E01006,Parallel net
+E01007,Leave balance
+E01007,Parallel leave
+E01008,Arithmetic
+E01008,Net pay
+E01008,Parallel net
+E01009,Salary variation
+E02001,Missing payment
+E02002,Duplicate record
+E02003,Overtime
+E02003,Net pay
+E02003,Parallel overtime
+E02003,Parallel net
+E02004,Bonus
+E02004,Net pay
+E02004,Parallel bonus
+E02004,Parallel net
+E02005,Deduction
+E02005,Net pay
+E02005,Parallel deduction
+E02005,Parallel net
+E02006,Base pay
+E02006,Net pay
+E02006,Parallel base
+E02006,Parallel net
+E02007,Leave balance
+E02007,Parallel leave
+E02008,Arithmetic
+E02008,Net pay
+E02008,Parallel net
+E02009,Salary variation
+E03001,Missing payment
+E03002,Duplicate record
+E03003,Overtime
+E03003,Net pay
+E03003,Parallel overtime
+E03003,Parallel net
+E03004,Bonus
+E03004,Net pay
+E03004,Parallel bonus
+E03004,Parallel net
+E03005,Deduction
+E03005,Net pay
+E03005,Parallel deduction
+E03005,Parallel net
+E03006,Base pay
+E03006,Net pay
+E03006,Parallel base
+E03006,Parallel net
+E03007,Leave balance
+E03007,Parallel leave
+E03008,Arithmetic
+E03008,Net pay
+E03008,Parallel net
+E03009,Salary variation
+E04001,Missing payment
+E04002,Duplicate record
+E04003,Overtime
+E04003,Net pay
+E04003,Parallel overtime
+E04003,Parallel net
+E04004,Bonus
+E04004,Net pay
+E04004,Parallel bonus
+E04004,Parallel net
+E04005,Deduction
+E04005,Net pay
+E04005,Parallel deduction
+E04005,Parallel net
+E04006,Base pay
+E04006,Net pay
+E04006,Parallel base
+E04006,Parallel net
+E04007,Leave balance
+E04007,Parallel leave
+E04008,Arithmetic
+E04008,Net pay
+E04008,Parallel net
+E04009,Salary variation
+E05001,Missing payment
+E05002,Duplicate record
+E05003,Overtime
+E05003,Net pay
+E05003,Parallel overtime
+E05003,Parallel net
+E05004,Bonus
+E05004,Net pay
+E05004,Parallel bonus
+E05004,Parallel net
+E05005,Deduction
+E05005,Net pay
+E05005,Parallel deduction
+E05005,Parallel net
+E05006,Base pay
+E05006,Net pay
+E05006,Parallel base
+E05006,Parallel net
+E05007,Leave balance
+E05007,Parallel leave
+E05008,Arithmetic
+E05008,Net pay
+E05008,Parallel net
+E05009,Salary variation
+E06001,Missing payment
+E06002,Duplicate record
+E06003,Overtime
+E06003,Net pay
+E06003,Parallel overtime
+E06003,Parallel net
+E06004,Bonus
+E06004,Net pay
+E06004,Parallel bonus
+E06004,Parallel net
+E06005,Deduction
+E06005,Net pay
+E06005,Parallel deduction
+E06005,Parallel net
+E06006,Base pay
+E06006,Net pay
+E06006,Parallel base
+E06006,Parallel net
+E06007,Leave balance
+E06007,Parallel leave
+E06008,Arithmetic
+E06008,Net pay
+E06008,Parallel net
+E06009,Salary variation
+E07001,Missing payment
+E07002,Duplicate record
+E07003,Overtime
+E07003,Net pay
+E07003,Parallel overtime
+E07003,Parallel net
+E07004,Bonus
+E07004,Net pay
+E07004,Parallel bonus
+E07004,Parallel net
+E07005,Deduction
+E07005,Net pay
+E07005,Parallel deduction
+E07005,Parallel net
+E07006,Base pay
+E07006,Net pay
+E07006,Parallel base
+E07006,Parallel net
+E07007,Leave balance
+E07007,Parallel leave
+E07008,Arithmetic
+E07008,Net pay
+E07008,Parallel net
+E07009,Salary variation
+E08001,Missing payment
+E08002,Duplicate record
+E08003,Overtime
+E08003,Net pay
+E08003,Parallel overtime
+E08003,Parallel net
+E08004,Bonus
+E08004,Net pay
+E08004,Parallel bonus
+E08004,Parallel net
+E08005,Deduction
+E08005,Net pay
+E08005,Parallel deduction
+E08005,Parallel net
+E08006,Base pay
+E08006,Net pay
+E08006,Parallel base
+E08006,Parallel net
+E08007,Leave balance
+E08007,Parallel leave
+E08008,Arithmetic
+E08008,Net pay
+E08008,Parallel net
+E08009,Salary variation
+E09001,Missing payment
+E09002,Duplicate record
+E09003,Overtime
+E09003,Net pay
+E09003,Parallel overtime
+E09003,Parallel net
+E09004,Bonus
+E09004,Net pay
+E09004,Parallel bonus
+E09004,Parallel net
+E09005,Deduction
+E09005,Net pay
+E09005,Parallel deduction
+E09005,Parallel net
+E09006,Base pay
+E09006,Net pay
+E09006,Parallel base
+E09006,Parallel net
+E09007,Leave balance
+E09007,Parallel leave
+E09008,Arithmetic
+E09008,Net pay
+E09008,Parallel net
+E09009,Salary variation

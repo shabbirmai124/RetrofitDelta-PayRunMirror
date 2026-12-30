@@ -1,0 +1,9 @@
+<resources>
+    <style name="FieldTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#007652</item>
+        <item name="android:windowBackground">#F4F8F6</item>
+        <item name="android:statusBarColor">#103B34</item>
+        <item name="android:navigationBarColor">#103B34</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
