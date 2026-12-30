@@ -12,6 +12,12 @@ Use **RetrofitDelta** to compare a building’s electricity use before and after
 
 *The demo portfolio shows six different buildings. Select a building to see its individual savings interval. Desktop images in this guide come from the included web interfaces running locally in Chromium.*
 
+## Source maintenance and verification
+
+The source maintenance branch removes the RetrofitDelta local server's dependency on global command-line options. This change applies to source execution; the bundled Windows installers and Android APK have not been rebuilt or revalidated for this change.
+
+Before distributing a new release, run the Python, Rust, frontend and device checks described in the testing section, rebuild the affected packages, and regenerate their SHA-256 checksums. Do not treat a source commit as a verified binary release.
+
 ## Installation
 
 ### Choose the application
