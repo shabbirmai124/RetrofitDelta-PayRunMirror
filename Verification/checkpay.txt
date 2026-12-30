@@ -1,0 +1,13 @@
+Everything is Ok
+
+Files: 565
+Size:       100556829
+Compressed: 25282491
+PayRunMirror 562 staged files matched after installer extraction
+37 x64 PE files checked for declared DLL names
+Embedded runtime paths and bundled service
+PASS
+2944 imports of bundled DLL symbols; 0 missing []
+PayRunMirror passed login and 10,000-employee verification.
+PayRunMirror service exited when the launcher pipe closed.
+PACKAGING PASSED PayRunMirror

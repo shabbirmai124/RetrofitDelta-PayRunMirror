@@ -1,0 +1,14 @@
+Everything is Ok
+
+Files: 3029
+Size:       250571072
+Compressed: 83224478
+RetrofitDelta 3026 staged files matched after installer extraction
+168 x64 PE files checked for declared DLL names
+Embedded runtime paths and bundled service
+PASS
+37017 imports of bundled DLL symbols; 0 missing []
+RetrofitDelta passed all six native-engine baseline checks.
+Inspection save and readback passed.
+RetrofitDelta service exited when the launcher pipe closed.
+PACKAGING PASSED RetrofitDelta

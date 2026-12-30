@@ -1,0 +1,88 @@
+RetrofitDelta and PayRunMirror • Device test candidate
+
+Windows and Android Field Pilot 1.1.3
+
+PHONE TEST
+Open Android\RetrofitDelta-Field.apk on your authorized Android test phone.
+Launch RetrofitDelta Field Pilot, tap Run device check, then Save report.
+Check RetrofitDelta-device-check.json and follow DEVICE-TESTS.txt.
+Pilot 1.1.3 retains the Pilot 1.1.2 app ID and test certificate. Back up visits
+before updating in place. Field 1.1.1 is separate and keeps its own records.
+Do not uninstall an earlier build with unexported data.
+
+Open README.html after extracting for the illustrated user and developer guide.
+Native Windows and Android device tests remain open. See DEVICE-TESTS.txt.
+Use a test profile and synthetic records only. Back up existing data first.
+
+Extract the entire ZIP before opening a file. Choose the app you want.
+These are independent applications. Each Windows installer includes its own
+Python 3.12 runtime, Rust engine, local database support and prebuilt interface.
+You do not need to install Python, Rust, Node.js, PostgreSQL or a compiler.
+
+WINDOWS 10/11 • 64-bit Intel or AMD
+
+1. Open Windows and choose PayRunMirror-Setup-x64.exe for payroll or
+   RetrofitDelta-Setup-x64.exe for building energy. Close any earlier running
+   copy first. Each installs into your current user's LocalAppData Programs
+   folder, adds shortcuts and includes an uninstaller.
+2. Launch from the Start menu. Allow time for the local service to initialize.
+   The native window uses Microsoft Edge WebView2. If it is unavailable or a
+   print/download function is missing, use the application's separate
+   "in browser" Start menu shortcut. Keep its small control dialog open while
+   working. Clicking OK ends that browser session's local service.
+3. The Windows installers are unsigned development builds. Verify the file
+   hashes against SHA256SUMS.txt and follow your organization's software
+   policy. An integrity checksum cannot establish publisher identity.
+4. After installing both programs, run Verification\Check-Windows.cmd.
+   Results are saved beside this file as Device-results-*.txt.
+   It uses the bundled interpreter, an isolated temporary data folder and
+   synthetic records. No administrator access or live payroll is required.
+
+PAYRUNMIRROR
+
+Choose Account keys on the desktop menu. In browser mode, open
+%USERPROFILE%\.payrunmirror\accounts.json in a text editor. Keys are generated
+on first launch. Copy only the value of reviewer:analyst, without the surrounding
+quotation marks, and paste it into Sign in. Keep all keys private. If the
+profile already contains PayRunMirror data, the installer uses those records
+and keys. Back up that directory before upgrading.
+
+Choose Run 10,000-employee demo. The synthetic run should show 240 findings
+covering 90 employee IDs. The manager:lead role can approve completed reviews.
+The employee:E00001 role can submit a correction request. The desktop build
+uses SQLite. The optional PostgreSQL configuration applies to source mode.
+Anyone with full access to this Windows profile can access the local role keys.
+Use synthetic data until a qualified team reviews the deployment.
+
+RETROFITDELTA
+
+The initial dashboard contains six simulated buildings. Select My buildings
+to view imported records. For a first import choose the example harbor.csv
+in Source\RetrofitDelta\examples, name it Harbor Point, enter Seattle, Office,
+Heat pump upgrade, floor area 11600, and January 2025 as the first upgraded
+month. Save after preview. The installed database is stored at
+%LOCALAPPDATA%\RetrofitDelta\Data\workspace.sqlite. The earlier source edition
+kept a different SQLite file. Existing source data is never copied automatically.
+
+ANDROID 8.0 OR LATER • RETROFITDELTA FIELD
+
+Android\RetrofitDelta-Field.apk is a locally test-signed field inspection app.
+Use a device where installation of this test build is permitted. Open the APK
+with Android's package installer. It requires no network permission. Save
+visits locally, reopen them in Saved visits, or export a JSON file through
+the system file picker. Transfer that file privately to the desktop computer.
+Open the matching building, select Record inspection, import the JSON, review
+and save. Use the exact building name. The phone and PC do not sync automatically.
+The private signing key is deliberately excluded. Export visits before uninstalling
+or changing to a build with another signing certificate.
+
+SUPPORT AND LIMITS
+
+Stop the app before backing up local data. Uninstallation preserves the desktop
+database and keys. If startup fails, inspect startup.log inside the relevant
+%LOCALAPPDATA%\PayRunMirror or %LOCALAPPDATA%\RetrofitDelta folder. Never send
+the contents of accounts.json to support.
+
+Read Verification\TEST-REPORT.md for completed checks and outstanding native
+device testing. Source contains both projects and packaging tools. The source
+READMEs explain how to develop the apps and may require developer tools.

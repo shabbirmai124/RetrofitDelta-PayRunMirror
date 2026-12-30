@@ -1,0 +1,29 @@
+test_csv_byte_limit (test_api.ApiTests.test_csv_byte_limit) ... ok
+test_demo_and_rollup (test_api.ApiTests.test_demo_and_rollup) ... ok
+test_floor_area_cannot_be_boolean (test_api.ApiTests.test_floor_area_cannot_be_boolean) ... ok
+test_invalid_import (test_api.ApiTests.test_invalid_import) ... ok
+test_local_guard (test_api.ApiTests.test_local_guard) ... ok
+test_notes (test_api.ApiTests.test_notes) ... ok
+test_preview (test_api.ApiTests.test_preview) ... ok
+test_revisions_and_persistence (test_api.ApiTests.test_revisions_and_persistence) ... ok
+test_strict_note_dates (test_api.ApiTests.test_strict_note_dates) ... ok
+test_web_assets (test_api.ApiTests.test_web_assets) ... ok
+test_aggregate_uncertainty (test_model.ModelTests.test_aggregate_uncertainty) ... ok
+test_exact_linear_load (test_model.ModelTests.test_exact_linear_load) ... ok
+test_header_and_roundtrip (test_model.ModelTests.test_header_and_roundtrip) ... ok
+test_missing_and_duplicate_months (test_model.ModelTests.test_missing_and_duplicate_months) ... ok
+test_monthly_cost_and_carbon (test_model.ModelTests.test_monthly_cost_and_carbon) ... ok
+test_native_equivalence (test_model.ModelTests.test_native_equivalence) ... ok
+test_non_identifiable_conditions (test_model.ModelTests.test_non_identifiable_conditions) ... ok
+test_part_year (test_model.ModelTests.test_part_year) ... ok
+test_ranges_and_invalid_data (test_model.ModelTests.test_ranges_and_invalid_data) ... ok
+test_reject_ambiguous_numbers (test_model.ModelTests.test_reject_ambiguous_numbers) ... ok
+test_reporting_does_not_train_model (test_model.ModelTests.test_reporting_does_not_train_model) ... ok
+test_short_or_missing_period (test_model.ModelTests.test_short_or_missing_period) ... ok
+test_synthetic_recovery (test_model.ModelTests.test_synthetic_recovery) ... ok
+test_zero_baseline (test_model.ModelTests.test_zero_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 5.270s
+
+OK

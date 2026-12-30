@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 686" width="1000" height="686" role="img"><title>Three components become one installer</title><rect width="1000" height="686" fill="#f4f7f9"/>
+<text x="42" y="44" text-anchor="start" fill="#0b7261" font-family="Arial, sans-serif" font-size="17" font-weight="700" data-limit="860">01   /   WINDOWS BUILD</text>
+<text x="42" y="93" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="37" font-weight="700" data-limit="920">Three components become one installer</text>
+<rect x="40" y="126" width="296" height="130" rx="14" fill="#ffffff"/>
+<rect x="60" y="145" width="40" height="5" rx="2" fill="#0b7261"/>
+<text x="60" y="180" text-anchor="start" fill="#0b7261" font-family="Arial, sans-serif" font-size="22" font-weight="700" data-limit="260">React + TypeScript</text>
+<text x="60" y="211" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="265">Build the screens</text>
+<text x="60" y="236" text-anchor="start" fill="#49616d" font-family="Arial, sans-serif" font-size="18" font-weight="400" data-limit="264">HTML, JS and CSS</text>
+<rect x="352" y="126" width="296" height="130" rx="14" fill="#ffffff"/>
+<rect x="372" y="145" width="40" height="5" rx="2" fill="#0b7261"/>
+<text x="372" y="180" text-anchor="start" fill="#0b7261" font-family="Arial, sans-serif" font-size="22" font-weight="700" data-limit="260">Rust + Cargo</text>
+<text x="372" y="211" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="265">Compile x64 programs</text>
+<text x="372" y="236" text-anchor="start" fill="#49616d" font-family="Arial, sans-serif" font-size="18" font-weight="400" data-limit="264">Tauri shell and engine</text>
+<rect x="664" y="126" width="296" height="130" rx="14" fill="#ffffff"/>
+<rect x="684" y="145" width="40" height="5" rx="2" fill="#0b7261"/>
+<text x="684" y="180" text-anchor="start" fill="#0b7261" font-family="Arial, sans-serif" font-size="22" font-weight="700" data-limit="260">Python 3.12</text>
+<text x="684" y="211" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="265">Stage the local service</text>
+<text x="684" y="236" text-anchor="start" fill="#49616d" font-family="Arial, sans-serif" font-size="18" font-weight="400" data-limit="264">Runtime and packages</text>
+<path stroke="#0b7261" d="M188 256v25H812V256 M500 256v44" stroke-width="2.5" fill="none"/>
+<path fill="#0b7261" d="M491 295h18l-9 11z"/>
+<rect x="40" y="310" width="920" height="78" rx="14" fill="#ffffff"/>
+<rect x="56" y="322" width="222" height="54" rx="10" fill="#d3f7e7"/>
+<text x="167" y="356" text-anchor="middle" fill="#0b7261" font-family="Arial, sans-serif" font-size="20" font-weight="700" data-limit="210">stage.py</text>
+<text x="304" y="357" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="23" font-weight="600" data-limit="641">Assemble one private folder for each desktop app</text>
+<path stroke="#0b7261" d="M500 388v28" stroke-width="2.5" fill="none"/>
+<path fill="#0b7261" d="M491 412h18l-9 11z"/>
+<rect x="40" y="428" width="920" height="78" rx="14" fill="#ffffff"/>
+<rect x="56" y="440" width="222" height="54" rx="10" fill="#d3f7e7"/>
+<text x="167" y="474" text-anchor="middle" fill="#0b7261" font-family="Arial, sans-serif" font-size="20" font-weight="700" data-limit="210">NSIS 3.11</text>
+<text x="304" y="475" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="23" font-weight="600" data-limit="641">Build a per-user Windows setup EXE</text>
+<path stroke="#0b7261" d="M500 506v28" stroke-width="2.5" fill="none"/>
+<path fill="#0b7261" d="M491 530h18l-9 11z"/>
+<rect x="40" y="546" width="920" height="116" rx="14" fill="#0b7261"/>
+<text x="62" y="588" text-anchor="start" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="700" data-limit="224">After installation</text>
+<path stroke="#0b7261" d="M270 568v72" stroke-width="2.5" fill="none"/>
+<text x="292" y="592" text-anchor="start" fill="white" font-family="Arial, sans-serif" font-size="23" font-weight="700" data-limit="651">The Tauri shell starts the local Python service.</text>
+<text x="292" y="627" text-anchor="start" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="651">The browser shortcut uses the same local service.</text></svg>

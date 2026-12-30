@@ -1,0 +1,26 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=RetrofitDelta Field Pilot Local Test
+Signer #1 certificate SHA-256 digest: ade1bd6559e787990bcbdd4dbae749563586d4c98144a5e795931985c8310b65
+Signer #1 certificate SHA-1 digest: 13ea370c296eaa6d9f2f01e6de17329407ddf65a
+Signer #1 certificate MD5 digest: f320847b716d6be2cb9016976cf63f97
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 83543d19c433ead63fcd85b2a3eefbe29b037492640a2763f458dd4ef2d2d0ee
+Signer #1 public key SHA-1 digest: 88d9558d4815283a9c2b71ce2b884dfe121606d4
+Signer #1 public key MD5 digest: 78826e270624f11f271976b71b178c5d
+Verifying alignment of pilot.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     900 res/drawable-nodpi-v4/fieldmark.png (OK)
+    5276 resources.arsc (OK)
+    6173 classes.dex (OK - compressed)
+  638252 META-INF/PILOT.SF (OK - compressed)
+  638663 META-INF/PILOT.RSA (OK - compressed)
+  640184 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful

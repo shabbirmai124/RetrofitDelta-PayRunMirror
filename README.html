@@ -1,0 +1,834 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetrofitDelta &amp; PayRunMirror • Illustrated guide</title><link rel="icon" href="Source/RetrofitDelta/web/mark.svg">
+<style>
+@font-face{font-family:Inter;src:url("Source/RetrofitDelta/web/inter.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#273f43;background:#fff;font:16px/1.7 Inter,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:#006d58;text-underline-offset:3px;text-decoration-color:#80c3ad}
+a:hover{color:#003d33;text-decoration-color:currentColor}
+a:focus-visible{outline:3px solid #e29d30;outline-offset:3px}
+header{background:#112f34;color:#fff;border-bottom:5px solid #58d8a7}
+.frame{width:min(1150px,92%);margin:auto}
+header .frame{padding:40px 0 36px}
+header .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+header span,header a,.kicker{font-size:12px;font-weight:650;letter-spacing:1.25px;text-transform:uppercase}
+header a{display:flex;align-items:center;gap:9px;color:white;text-decoration:none}
+header a:hover{color:#b1ffe5}
+header span{color:#a1ded1}
+header img{height:30px;width:30px;object-fit:contain;border-radius:6px}
+h1{font-size:clamp(32px,4.3vw,58px);letter-spacing:-.052em;line-height:1.12;margin:28px 0 14px;color:white}
+h1 b{color:#78deb7;font-weight:500}
+header p{margin:0;color:#d8ece8;font-size:15px}
+.grid{display:grid;grid-template-columns:218px minmax(0,1fr);gap:54px;padding:40px 0 88px}
+aside{align-self:start;position:sticky;top:26px;max-height:calc(100vh - 50px);overflow:auto}
+.kicker{color:#50736f;margin:0 0 14px}
+nav a,aside>a{display:block;padding:8px 7px;text-decoration:none;color:#254347;font-size:14px;font-weight:540;border-radius:6px}
+nav span{font:12px ui-monospace,Consolas,monospace;color:#487f72;margin-right:12px}
+nav a:hover,aside>a:hover{background:#edf7f3}
+aside>a{margin-top:17px;border-top:1px solid #dce8e4;color:#00745d}
+main{min-width:0;max-width:880px}
+main>p:first-child{margin-top:0;font-size:19px;line-height:1.58;letter-spacing:-.015em}
+h2,h3,strong{color:#142f34}
+h2,h3{line-height:1.23;letter-spacing:-.036em}
+h2{font-size:32px;border-top:1px solid #dbe8e4;padding-top:38px;margin:64px 0 24px;scroll-margin-top:15px}
+h2:before{content:attr(data-id);color:#02735f;letter-spacing:0;font-size:16px;display:block;margin-bottom:12px}
+h3{font-size:22px;margin:36px 0 13px}
+p{margin:13px 0}
+ol,ul{padding-left:24px}
+li{padding-left:4px;margin:8px 0}
+li::marker{font-weight:650;color:#007b62}
+blockquote{margin:24px 0;background:#eef8f3;border-left:4px solid #198661;border-radius:0 10px 10px 0;padding:14px 21px;font-size:15px}
+blockquote p{margin:0}
+figure{margin:27px auto 33px}
+figure a{display:block;border:1px solid #ccddd9;border-radius:13px;overflow:hidden;box-shadow:0 6px 24px #0e382411;cursor:zoom-in}
+figure img{display:block;width:100%;height:auto}
+figure.field{max-width:350px}
+figure.check-dialog,figure.inspection,figure.import{max-width:540px}
+figcaption{font-size:14px;line-height:1.6;color:#46635f;margin:14px 0}
+figcaption strong{color:#00775f;font-size:12px;letter-spacing:.06em;margin-right:6px}
+.table{margin:18px 0 24px;border:1px solid #d5e3df;border-radius:11px;overflow:auto}
+table{width:100%;border-spacing:0;font-size:14.5px;line-height:1.55}
+th,td{padding:12px 15px;text-align:left;vertical-align:top}
+td{border-top:1px solid #dce7e4}
+td:first-child{width:31%;font-weight:560;color:#204540}
+th{background:#e8f3ef;color:#204640;font-weight:650}
+tr:nth-child(even){background:#f8fbfa}
+code{background:#eef4f5;color:#154758;font: .91em/1.6 Consolas,monospace;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#122e38;padding:18px 20px;border-radius:10px;overflow:auto}
+pre code{color:#eef8fa;background:none;font-size:14px;padding:0}
+@media(max-width:890px){.frame{width:90%}.grid{display:block;padding:20px 0 50px}aside{position:static;max-height:none;margin:4px 0 26px}nav{display:grid;grid-template-columns:1fr 1fr}nav a{padding:5px 2px;font-size:13px}nav span{margin-right:6px}aside>a{display:none}header .frame{padding:24px 0}header span{font-size:10px}header p{font-size:13px}h1{margin:20px 0 12px}h2{font-size:27px;margin-top:40px;padding-top:28px}h3{font-size:20px}body{font-size:15px}main>p:first-child{font-size:17px}th,td{padding:9px 8px}table{font-size:13px}blockquote{padding:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:12px}}
+@media print{aside{display:none}.grid{display:block;padding:0}.frame{width:100%}header .frame{padding:0 0 14px}header{background:white;margin-bottom:20px}header .top{display:none}h1,h1 b,header p{color:#112f34}body,main>p:first-child,table,blockquote,figcaption{font-size:10pt}h2{break-before:page;margin:0;padding:0;border:0}h2,h3,th{break-after:avoid}figure,tr,pre{break-inside:avoid}figure{max-width:90%}figure img{object-fit:contain;max-height:65vh}pre{white-space:pre-wrap}pre code{color:#142f34}.table{overflow:visible}figure a{box-shadow:none}}
+</style></head>
+<body id="top"><header><div class="frame"><div class="top"><a href="#top"><img src="Source/RetrofitDelta/desktop/icons/icon.png" alt=""><img src="Source/PayRunMirror/desktop/icons/icon.png" alt="">Illustrated user guide</a><span>30 December 2026</span></div>
+<h1>RetrofitDelta <b>&amp;</b> PayRunMirror</h1><p>Windows 1.1.3 &nbsp; · &nbsp; Android Field Pilot 1.1.3 &nbsp; · &nbsp; Offline edition</p></div></header>
+<div class="frame grid"><aside><div class="kicker">In this guide</div><nav><a href="#installation"><span>01</span>Installation</a><a href="#how-the-apps-are-built"><span>02</span>How the apps are built</a><a href="#energy-walkthrough"><span>03</span>Energy walkthrough</a><a href="#field-visits"><span>04</span>Field visits</a><a href="#payroll-walkthrough"><span>05</span>Payroll walkthrough</a><a href="#data-formats"><span>06</span>Data formats</a><a href="#backups"><span>07</span>Backups</a><a href="#testing"><span>08</span>Testing</a><a href="#troubleshooting"><span>09</span>Troubleshooting</a><a href="#source-code"><span>10</span>Source code</a></nav><a href="#top">↑ Back to top</a></aside><main>
+
+<p>Use <strong>RetrofitDelta</strong> to compare a building’s electricity use before and after an upgrade. Use <strong>RetrofitDelta Field</strong> to document a site visit on Android. Use <strong>PayRunMirror</strong> to check a proposed payroll against approved records. The two desktop apps work independently. See <a href="#how-the-apps-are-built">how the apps are built</a> for the programming languages, diagrams and worked calculations.</p>
+<blockquote><p><strong>For local evaluation.</strong> Extract the whole ZIP before starting. Windows installers are unsigned and the APK uses a test certificate. Testing on a Windows PC and physical Android device remains open. A <a href="README.md">Markdown copy</a> accompanies this guide.</p></blockquote>
+
+<figure class="portfolio"><a aria-label="Open full-size image of RetrofitDelta overview with six simulated buildings, monthly consumption and a savings comparison" href="docs/images/portfolio.png"><img alt="RetrofitDelta overview with six simulated buildings, monthly consumption and a savings comparison" src="docs/images/portfolio.png"/></a><figcaption><strong>FIG. 01  </strong>The demo portfolio shows six different buildings. Select a building to see its individual savings interval. Desktop images in this guide come from the included web interfaces running locally in Chromium.</figcaption></figure>
+
+<h2 data-id="01" id="installation">Installation</h2>
+<h3 id="choose-the-application">Choose the application</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>Open this file after extracting</th>
+<th>Device</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analyze building energy</td>
+<td><code>Windows\RetrofitDelta-Setup-x64.exe</code></td>
+<td>Windows 10 or 11, Intel or AMD x64</td>
+</tr>
+<tr>
+<td>Check payroll</td>
+<td><code>Windows\PayRunMirror-Setup-x64.exe</code></td>
+<td>Windows 10 or 11, Intel or AMD x64</td>
+</tr>
+<tr>
+<td>Record an inspection</td>
+<td><code>Android\RetrofitDelta-Field.apk</code></td>
+<td>Android 8.0 or later</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No separate Python, Rust or Node.js installation is required for these packages.</strong> Each Windows installer includes its own runtime, calculation engine and local web interface. The native window uses Microsoft Edge WebView2. A browser shortcut is included. The APK is the field companion for RetrofitDelta. There is no payroll APK in this bundle.</p>
+<h3 id="set-up-windows">Set up Windows</h3>
+<ol>
+<li>Right-click the ZIP, choose <strong>Extract All</strong> and select a writable folder with a short path. Keep the folders together so screenshots, examples and verification scripts remain available.</li>
+<li>For an upgrade, close the running apps and <a href="#backups">back up their data</a>. Check the package hashes before installation. Follow your organization’s controls for unsigned software.</li>
+<li>Open the chosen installer in <strong>Windows</strong> and complete the wizard. It installs for the current user under <code>%LOCALAPPDATA%\Programs\&lt;app name&gt;</code>. Repeat for the second app if needed.</li>
+<li>Start the app from the Start menu. A local service starts automatically. Allow up to two minutes for initialization. The installed edition chooses its own port.</li>
+<li>If the native window cannot open or downloads fail, use <strong>RetrofitDelta in browser</strong> or <strong>PayRunMirror in browser</strong>. Keep the small control dialog open while working. Click <strong>OK</strong> when finished to stop that session.</li>
+</ol>
+<h3 id="check-a-package-before-opening-it">Check a package before opening it</h3>
+<p>From the extracted folder, open PowerShell and run the following read-only commands.</p>
+<pre><code class="language-powershell">Get-FileHash .\Windows\RetrofitDelta-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\Windows\PayRunMirror-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\Android\RetrofitDelta-Field.apk -Algorithm SHA256
+</code></pre>
+<p>Compare each result with the matching path in <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>. Stop if a value differs. Matching hashes check integrity against the supplied list. They do not authenticate a publisher.</p>
+<h2 data-id="02" id="how-the-apps-are-built">How the apps are built</h2>
+<p><strong>The desktop apps use TypeScript, Python and Rust. The Android field app uses Kotlin.</strong> The examples below trace a meter reading, a missing payroll entry and a site visit through the actual source files. Open any linked code file in a text editor to follow the implementation.</p>
+<h3 id="languages-and-tools">Languages and tools</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Language or file type</th>
+<th>What it does</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript and TSX</td>
+<td>Define the React screens, collect form input, fetch local data and render results</td>
+<td><a href="Source/RetrofitDelta/frontend/src/main.tsx">Energy interface</a> and <a href="Source/PayRunMirror/web/app.tsx">payroll interface</a></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Runs the compiled frontend in a browser or WebView2. The energy build script also runs under Node.js.</td>
+<td><a href="Source/RetrofitDelta/frontend/build.mjs">Build script</a></td>
+</tr>
+<tr>
+<td>HTML and CSS</td>
+<td>Provide the document structure, layout, responsive controls and print styles</td>
+<td><a href="Source/RetrofitDelta/frontend/src/styles.css">Energy styles</a> and <a href="Source/PayRunMirror/web/app.css">payroll styles</a></td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Validates input, serves local APIs with FastAPI, coordinates calculations and saves records. SciPy fits the energy model.</td>
+<td><a href="Source/RetrofitDelta/retrofit/api.py">Energy API</a> and <a href="Source/PayRunMirror/server.py">payroll service</a></td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>Calculates energy features and payroll differences. Two separate Rust programs use Tauri to host the desktop windows.</td>
+<td><a href="Source/RetrofitDelta/engine/src/main.rs">Energy engine</a> and <a href="Source/PayRunMirror/src/main.rs">payroll engine</a></td>
+</tr>
+<tr>
+<td>Kotlin</td>
+<td>Creates the Android activity, validates field notes, stores visits and exports JSON</td>
+<td><a href="Source/RetrofitDelta/android/app/src/main/java/org/retrofitdelta/field/MainActivity.kt">MainActivity.kt</a> and <a href="Source/RetrofitDelta/android/app/src/main/java/org/retrofitdelta/field/FieldNote.kt">FieldNote.kt</a></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Creates tables and queries data. SQLite stores local records. DuckDB computes grouped summaries. Optional source configurations support PostgreSQL.</td>
+<td><a href="Source/RetrofitDelta/retrofit/storage.py">Building storage</a> and <a href="Source/PayRunMirror/analytics.py">payroll totals</a></td>
+</tr>
+<tr>
+<td>NSIS, Windows batch and shell scripts</td>
+<td>Build the Windows installers and launch setup or verification tasks</td>
+<td><a href="Source/packaging/setup.nsi">Installer definition</a>, <a href="Source/RetrofitDelta/start.bat">Windows source launcher</a> and <a href="Source/RetrofitDelta/start.sh">Unix source launcher</a></td>
+</tr>
+<tr>
+<td>XML, Gradle Kotlin DSL, TOML and JSON</td>
+<td>Declare Android resources, build settings, Rust dependencies and app configuration</td>
+<td><a href="Source/RetrofitDelta/android/app/src/main/AndroidManifest.xml">Android manifest</a>, <a href="Source/RetrofitDelta/android/app/build.gradle.kts">Gradle module</a> and <a href="Source/PayRunMirror/desktop/Cargo.toml">desktop crate</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>React, FastAPI and Tauri are frameworks.</strong> SciPy and NumPy are numerical libraries. SQLite, DuckDB and PostgreSQL are databases. CSV and JSON are data formats. The applications use statistical models and explicit comparison rules without a trained AI model or GPU.</p>
+<h3 id="building-each-windows-installer">Building each Windows installer</h3>
+<figure class="windows-build"><a aria-label="Open full-size image of Windows build diagram showing the frontend, Rust executables and Python runtime packaged by NSIS" href="docs/images/windows-build.png"><img alt="Windows build diagram showing the frontend, Rust executables and Python runtime packaged by NSIS" src="docs/images/windows-build.png"/></a><figcaption><strong>FIG. 02  </strong>Windows build diagram showing the frontend, Rust executables and Python runtime packaged by NSIS.</figcaption></figure>
+<ol>
+<li>The frontend build checks TypeScript, then esbuild bundles the React interface into browser assets. RetrofitDelta serves files from <code>web</code>. PayRunMirror serves them from <code>static</code>.</li>
+<li>Cargo compiles each calculation engine and the corresponding Tauri desktop shell. The engine performs the numerical work. The shell starts the service and displays the interface.</li>
+<li>The <a href="Source/packaging/stage.py">staging script</a> collects the matching frontend, backend, examples, Windows x64 Python runtime, package dependencies, Rust binaries, icon and WebView2 loader in one folder per product.</li>
+<li><a href="Source/packaging/make_installer.py">make_installer.py</a> fills the NSIS template and runs <code>makensis</code>. The installer writes files, creates shortcuts and registers an uninstaller for the current user.</li>
+<li>At launch, <a href="Source/packaging/service.py">service.py</a> binds to <code>127.0.0.1</code> on an available port. When it is ready, the <a href="Source/RetrofitDelta/desktop/src/main.rs">desktop shell</a> opens the local page. Closing the launcher closes its pipe and signals the service to stop.</li>
+</ol>
+<p>The application folder contains code and runtimes. User records live separately under the Windows profile. That separation lets you replace program files while preserving a test database. Always make a backup before an upgrade.</p>
+<h3 id="from-36-monthly-readings-to-a-savings-estimate">From 36 monthly readings to a savings estimate</h3>
+<figure class="energy-model"><a aria-label="Open full-size image of Harbor Point data flow from baseline and reporting months through Rust, SciPy and the savings estimate" href="docs/images/energy-model.png"><img alt="Harbor Point data flow from baseline and reporting months through Rust, SciPy and the savings estimate" src="docs/images/energy-model.png"/></a><figcaption><strong>FIG. 03  </strong>Harbor Point data flow from baseline and reporting months through Rust, SciPy and the savings estimate.</figcaption></figure>
+<p><strong>Follow one row.</strong> In <a href="Source/RetrofitDelta/examples/harbor.csv">harbor.csv</a>, January 2023 has 31 days, an average temperature of 2.55 °C, occupancy of 69.54% and 291.9 operating hours. The Rust engine produces seven numbers for that row. Three of them are shown below.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Calculation</th>
+<th>January value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heating degree-days</td>
+<td>31 × max(18 − 2.55, 0)</td>
+<td>478.95</td>
+</tr>
+<tr>
+<td>Cooling degree-days</td>
+<td>31 × max(2.55 − 22, 0)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Occupancy-weighted days</td>
+<td>31 × 69.54 ÷ 100</td>
+<td>21.5574</td>
+</tr>
+</tbody>
+</table></div>
+<p>The other four inputs are days, operating hours and two seasonal sine and cosine terms. <a href="Source/RetrofitDelta/retrofit/model.py">model.py</a> fits coefficients to pre-upgrade electricity readings. Only the reporting conditions are used to predict the baseline for each later month. The actual reporting load is then subtracted.</p>
+<p>The <a href="Source/RetrofitDelta/retrofit/api.py">API</a> returns a preview without saving a building. Saving writes a building record to SQLite. A later update checks the revision number before replacing the record. DuckDB groups the monthly results for the portfolio. The current report shows the cumulative prediction interval because the monthly predictions share the same fitted coefficients.</p>
+<h3 id="from-a-payroll-row-to-a-finding">From a payroll row to a finding</h3>
+<figure class="payroll-check"><a aria-label="Open full-size image of PayRunMirror calculation for E00001, who is present in the approved roster but absent from the proposed file" href="docs/images/payroll-check.png"><img alt="PayRunMirror calculation for E00001, who is present in the approved roster but absent from the proposed file" src="docs/images/payroll-check.png"/></a><figcaption><strong>FIG. 04  </strong>PayRunMirror calculation for E00001, who is present in the approved roster but absent from the proposed file.</figcaption></figure>
+<p><strong>Reproduce the missing-payment example.</strong> Search the supplied <a href="Source/PayRunMirror/examples/approved.csv">approved roster</a> for <code>E00001</code>. The source and payment currency are both USD, so FX is 1. The roster gives a base of $2,000, no bonus, a deduction of $175 and 15 overtime minutes at $23.75 per hour.</p>
+<ol>
+<li><a href="Source/PayRunMirror/payroll.py">payroll.py</a> checks the period, column names, employee ID, currency and numeric precision. It converts monetary values to scaled integers and sends a JSON batch to the Rust engine through standard input.</li>
+<li>Overtime is <code>23.75 × 15 ÷ 60 × 1.5 = 8.90625</code>. The engine rounds half up once to <strong>$8.91</strong>. Expected net pay is <code>2000 + 8.91 − 175 = 1833.91</code>.</li>
+<li>No matching row appears in the <a href="Source/PayRunMirror/examples/proposed.csv">proposed file</a>. The engine returns <strong>Missing payment</strong>. The displayed difference is actual minus expected, or <strong>−$1,833.91</strong>.</li>
+<li>The server records the comparison, input hashes and review history. Role checks separate review from approval. A version check rejects a stale decision so it cannot overwrite a newer review.</li>
+</ol>
+<p>A missing row is a discrepancy in the supplied export. Verify the roster, period and source system before concluding that an employee was unpaid.</p>
+<h3 id="from-kotlin-to-an-android-visit">From Kotlin to an Android visit</h3>
+<figure class="field-build"><a aria-label="Open full-size image of Android build diagram showing Kotlin, XML resources, APK signing and manual transfer of a JSON note" href="docs/images/field-build.png"><img alt="Android build diagram showing Kotlin, XML resources, APK signing and manual transfer of a JSON note" src="docs/images/field-build.png"/></a><figcaption><strong>FIG. 05  </strong>Android build diagram showing Kotlin, XML resources, APK signing and manual transfer of a JSON note.</figcaption></figure>
+<p>The field app builds its form in Kotlin. Android XML declares the activity, theme and icon. The supplied test build uses the Kotlin compiler, D8 for Android bytecode, AAPT2 for resources, zipalign and apksigner. The included Gradle module provides an alternative development build through Android Studio.</p>
+<p><code>MainActivity.kt</code> keeps drafts and saved visits in separate private preference stores. <code>FieldNote.kt</code> checks the date, lengths, equipment category and status, then serializes six fields. The desktop <a href="Source/RetrofitDelta/frontend/src/forms.tsx">inspection form</a> checks the incoming building name and validates the note before replacing your draft. Only <strong>Save inspection</strong> writes the visit to the desktop database.</p>
+<p>The app has no internet permission. The JSON file is the handoff between devices. The private signing key is excluded, so a locally signed development APK may require a separate test device or an uninstall after exporting visits.</p>
+<h3 id="rebuild-and-verify-changes">Rebuild and verify changes</h3>
+<p>Use a disposable checkout and run commands from the stated project folder. These are <strong>development steps</strong>. The desktop installers work without system-wide Python or Rust installations.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Working directory</th>
+<th>Commands or guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rebuild energy UI</td>
+<td><code>Source/RetrofitDelta/frontend</code></td>
+<td>With Node.js 24, run <code>npm ci</code> then <code>npm run build</code></td>
+</tr>
+<tr>
+<td>Rebuild payroll UI</td>
+<td><code>Source/PayRunMirror</code></td>
+<td>With Node.js 22 or newer, run <code>npm ci</code> then <code>npm run build</code></td>
+</tr>
+<tr>
+<td>Test and build either Rust engine</td>
+<td><code>Source/RetrofitDelta/engine</code> or <code>Source/PayRunMirror</code></td>
+<td>Run <code>cargo test --locked</code> then <code>cargo build --release --locked</code></td>
+</tr>
+<tr>
+<td>Run Python checks</td>
+<td>Each app's source root, in its own virtual environment</td>
+<td>Install the requirements, build the Rust engine, then run <code>python -m unittest discover -s tests -v</code></td>
+</tr>
+<tr>
+<td>Check the web interfaces</td>
+<td>Each app's source root</td>
+<td>Install Playwright and Chromium. Run <code>python tests/browser.py</code> for energy or <code>python -m tests.browser</code> for payroll.</td>
+</tr>
+<tr>
+<td>Build the Android app</td>
+<td><code>Source/RetrofitDelta/android</code></td>
+<td>Use JDK 17, SDK 35 and Gradle 8.11.1. Run <code>gradle :app:testDebugUnitTest :app:assembleDebug</code>.</td>
+</tr>
+<tr>
+<td>Package the Windows applications</td>
+<td><code>Source</code></td>
+<td>Follow <a href="Source/packaging/BUILD.md">the complete toolchain and staging commands</a>. Recreate the installer after any runtime or frontend change.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For Python setup, RetrofitDelta’s <a href="Source/RetrofitDelta/requirements-test.txt">test requirements</a> include its runtime dependencies. PayRunMirror uses <a href="Source/PayRunMirror/requirements.txt">requirements.txt</a>. Install Playwright separately for its browser test. Keep the service stopped before running browser tests. Run <code>python -m playwright install chromium</code> if your environment does not already have a configured Chromium executable.</p>
+<p>After rebuilding, extract each setup into a clean folder, compare the installed payload with the stage and refresh the release hashes. A previous release’s checksum list cannot validate your new build.</p>
+<h2 data-id="03" id="energy-walkthrough">Energy walkthrough</h2>
+<h3 id="explore-the-six-building-demo">Explore the six-building demo</h3>
+<ol>
+<li>Open <strong>RetrofitDelta</strong> and select <strong>Demo portfolio</strong>. On <strong>Overview</strong>, compare the solid actual-use line with the dashed adjusted baseline.</li>
+<li>Switch from <strong>Usage</strong> to <strong>Savings</strong>. Open <strong>Monthly data</strong> for the values behind the chart.</li>
+<li>Search for <strong>Linden House</strong> and open its report. Its interval includes zero, so the data do not establish a reduction. Compare that result with <strong>Harbor Point</strong>.</li>
+<li>Switch to <strong>My buildings</strong> before importing. The demo and your saved buildings appear in separate workspaces.</li>
+</ol>
+<h3 id="import-the-harbor-point-example">Import the Harbor Point example</h3>
+<p>Choose <strong>Import building</strong>, select <a href="Source/RetrofitDelta/examples/harbor.csv">harbor.csv</a> from <code>Source\RetrofitDelta\examples</code> and enter the following values.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Building name</td>
+<td>Harbor Point</td>
+</tr>
+<tr>
+<td>City</td>
+<td>Seattle</td>
+</tr>
+<tr>
+<td>Building type</td>
+<td>Office</td>
+</tr>
+<tr>
+<td>Upgrade description</td>
+<td>Heat pump upgrade</td>
+</tr>
+<tr>
+<td>Floor area</td>
+<td>11600 m²</td>
+</tr>
+<tr>
+<td>First upgraded month</td>
+<td>January 2025, entered as <code>2025-01</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Select <strong>Check readings</strong> before saving. The file contains 24 baseline months from January 2023 through December 2024 and 12 reporting months in 2025.</p>
+<figure class="import"><a aria-label="Open full-size image of Harbor Point import preview with the estimated savings, interval and operating schedule warning" href="docs/images/import.png"><img alt="Harbor Point import preview with the estimated savings, interval and operating schedule warning" src="docs/images/import.png"/></a><figcaption><strong>FIG. 06  </strong>Check the warning below the estimate. Some reporting hours extend beyond the baseline range. For a real project, investigate whether a schedule change or a data entry error explains the difference.</figcaption></figure>
+
+<p>Choose <strong>Save building</strong>. The report should show <strong>Revision 1</strong>. If the building appears to be missing after a restart, select <strong>My buildings</strong> again.</p>
+<h3 id="read-the-energy-report">Read the energy report</h3>
+<figure class="report"><a aria-label="Open full-size image of Harbor Point report showing 311.5 MWh saved and a 95 percent prediction interval" href="docs/images/report.png"><img alt="Harbor Point report showing 311.5 MWh saved and a 95 percent prediction interval" src="docs/images/report.png"/></a><figcaption><strong>FIG. 07  </strong>Harbor Point report showing 311.5 MWh saved and a 95 percent prediction interval.</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result for the supplied CSV</th>
+<th>How to interpret it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>311,490 kWh, about 311.5 MWh</td>
+<td>Estimated electricity saved over the reporting period</td>
+</tr>
+<tr>
+<td>22.0%</td>
+<td>Saved energy divided by the adjusted baseline</td>
+</tr>
+<tr>
+<td>277,923 to 345,056 kWh</td>
+<td>Model-based 95% prediction interval for cumulative savings</td>
+</tr>
+<tr>
+<td>311,736 kWh</td>
+<td>Known reduction injected into the simulated data</td>
+</tr>
+<tr>
+<td>About 246 kWh</td>
+<td>Absolute difference between the estimate and the injected reduction</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model uses pre-upgrade consumption to estimate what the building would have used under the reporting period’s weather, occupancy, operating hours and seasonal conditions. Subtracting measured gross use gives the savings estimate. A negative result means measured use exceeded the adjusted baseline.</p>
+<p><strong>Check the interval before making a claim.</strong> An interval entirely above zero supports a reduction under the model assumptions. An interval crossing zero is inconclusive. A change in meter coverage, occupancy measurement or building use can bias the result. Refer to the <a href="Source/RetrofitDelta/docs/MEASUREMENT.md">measurement guide</a> for the equations, diagnostics and engineering review checklist.</p>
+<h3 id="compare-a-proposed-investment">Compare a proposed investment</h3>
+<p>Open <strong>Scenarios</strong> for Harbor Point. Try a project cost of <strong>$25,000</strong>, expected reduction of <strong>12%</strong>, energy rate of <strong>$0.136/kWh</strong> and annual extra upkeep of <strong>$500</strong>.</p>
+<figure class="scenario"><a aria-label="Open full-size image of Scenario form showing inputs, annual savings, simple payback and ten-year net savings" href="docs/images/scenario.png"><img alt="Scenario form showing inputs, annual savings, simple payback and ten-year net savings" src="docs/images/scenario.png"/></a><figcaption><strong>FIG. 08  </strong>The scenario uses the most recent 12 months of metered load. With the example values, the app displays about 1.4 years of simple payback. Change the reduction to zero to see the no-payback case.</figcaption></figure>
+
+<p>Annual net savings equal the projected kWh reduction multiplied by the rate, less extra upkeep. Simple payback divides the project cost by positive annual net savings. The ten-year result assumes constant rates and performance and excludes financing, taxes and discounting. A scenario is a projection. Use the report for measured historical performance.</p>
+<h3 id="save-evidence-and-revisions">Save evidence and revisions</h3>
+<ul>
+<li><strong>Print / PDF</strong> uses the current report and includes field notes. Choose the browser’s PDF destination to save a copy.</li>
+<li><strong>CSV</strong> and <strong>Model JSON</strong> follow the revision selected in the report. Changing the download revision leaves the visible report on the latest revision.</li>
+<li><strong>Update readings</strong> takes the entire replacement history, including the baseline. The prior revision remains available. Notes belong to the building across revisions.</li>
+<li><strong>Delete building</strong> permanently removes the imported building, revisions and field notes after confirmation. Export and back up first.</li>
+</ul>
+<h2 data-id="04" id="field-visits">Field visits</h2>
+<h3 id="run-the-phone-check-first">Run the phone check first</h3>
+<p><strong>RetrofitDelta Field Pilot 1.1.3</strong> uses the same Android package (<code>org.retrofitdelta.field.pilot</code>) and signing certificate as Pilot 1.1.2. Back up your visits first. Install over 1.1.2 without uninstalling it. Check your saved visits after the update. A physical upgrade still needs verification.</p>
+<p>The older <strong>Field 1.1.1</strong> uses a different package and stores its visits separately. Keep it installed until you have exported its visits and verified the exports. The pilot cannot read that app’s private records.</p>
+<ol>
+<li>Install <code>Android/RetrofitDelta-Field.apk</code> on a permitted Android 8 or newer test phone and open <strong>RetrofitDelta Field Pilot</strong>. No Windows installation, account, developer tools or USB debugging are required for this check.</li>
+<li>Tap <strong>Run device check</strong> near the top of the form. Wait for a summary of six local checks. They use a synthetic visit in memory, a temporary private file and a separate preferences store.</li>
+<li>Tap <strong>Save report</strong> and choose a location in the system picker. Look for <code>RetrofitDelta-device-check.json</code>. Open the saved file to check that it can be read.</li>
+<li>The report contains the app ID and version, Android API level, UTC time, installed APK hash when readable, and check results. It excludes your field entries and device identifiers. Review it before sharing. The app does not send it anywhere.</li>
+<li>Complete the manual visit steps below. When reporting a failure, give the phone model, Android version and the step that failed. Use the diagnostic report, never a real visit or payroll record.</li>
+</ol>
+<figure class="check-dialog"><a aria-label="Open full-size image of Simulated Android 15 device check dialog showing six successful local checks and the Save report button" href="docs/images/check-dialog.png"><img alt="Simulated Android 15 device check dialog showing six successful local checks and the Save report button" src="docs/images/check-dialog.png"/></a><figcaption><strong>FIG. 09  </strong>Example from Robolectric on simulated Android 15. Six passing checks cover JSON, dates, field types, length limits, preferences and private file access. They do not verify actual hardware, the external picker or the full inspection workflow. The physical_device_confirmed flag stays false because the app cannot attest to device type.</figcaption></figure>
+
+<h3 id="install-and-record-a-visit">Install and record a visit</h3>
+<p>Transfer <code>Android\RetrofitDelta-Field.apk</code> privately to an authorized Android test device. Open the file with the device’s package installer. If your device policy blocks the build, use an approved test device. Export important visits before replacing or uninstalling an existing version.</p>
+<ol>
+<li>Open <strong>RetrofitDelta Field Pilot</strong>. The app works offline. It keeps one draft and a separate list of saved visits.</li>
+<li>Enter the synthetic example below. Use the same building name as the imported desktop record.</li>
+<li>Tap <strong>Save visit on device</strong> twice. Open <strong>Saved visits</strong> to confirm there is only one copy. Reopen the app and check the draft.</li>
+<li>Tap <strong>Export current note as JSON</strong>, or select a saved visit and choose <strong>Export</strong>. Pick a private location in the Android file picker. Check that the file exists before clearing a draft.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Device check example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Building name</td>
+<td>Harbor Point</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>QA</td>
+</tr>
+<tr>
+<td>Visit date</td>
+<td>Keep today’s date</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>HVAC</td>
+</tr>
+<tr>
+<td>Finding</td>
+<td>Observed</td>
+</tr>
+<tr>
+<td>Inspection notes</td>
+<td>Checked fan B2</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="field"><a aria-label="Open full-size image of RetrofitDelta Field visit form with the QA note and save and export controls" href="docs/images/field.png"><img alt="RetrofitDelta Field visit form with the QA note and save and export controls" src="docs/images/field.png"/></a><figcaption><strong>FIG. 10  </strong>The Android form is rendered from the app’s Kotlin activity using Robolectric on simulated Android 15. System styling and the file picker may differ on your device.</figcaption></figure>
+
+<h3 id="bring-a-visit-into-the-report">Bring a visit into the report</h3>
+<p>Transfer the JSON file privately to the PC. In <strong>My buildings</strong>, open <strong>Harbor Point</strong> in Seattle and select <strong>Record inspection</strong>. Choose the JSON file, confirm the building, date, equipment and notes, then choose <strong>Save inspection</strong>. Reopen the report to verify the note. There is no automatic synchronization.</p>
+<figure class="inspection"><a aria-label="Open full-size image of Desktop inspection form after importing the supplied sample JSON, showing Alex and the fan note" href="docs/images/inspection.png"><img alt="Desktop inspection form after importing the supplied sample JSON, showing Alex and the fan note" src="docs/images/inspection.png"/></a><figcaption><strong>FIG. 11  </strong>No phone available? Use inspection.json to try the desktop import. This sample uses Alex and a different note. The optional automated phone-file check requires the QA example above.</figcaption></figure>
+
+<p><strong>Since version 1.1.1</strong>, the app keeps unreadable visits on the device and opens the readable entries with a warning. Deleting a displayed entry targets that entry’s key. A unique suffix protects new visits that share a timestamp. The app does not reconstruct damaged records. Export readable records before troubleshooting.</p>
+<h2 data-id="05" id="payroll-walkthrough">Payroll walkthrough</h2>
+<h3 id="sign-in-without-sharing-keys">Sign in without sharing keys</h3>
+<ol>
+<li>Launch <strong>PayRunMirror</strong>. In the native window choose <strong>Account keys</strong>. In browser mode, open <code>%USERPROFILE%\.payrunmirror\accounts.json</code> locally in a text editor after first launch.</li>
+<li>Find <code>reviewer:analyst</code>. Copy only its generated value, without quotation marks. Paste it into the access key field and choose <strong>Sign in</strong>.</li>
+<li>Select <strong>Run 10,000-employee demo</strong>. If the workspace already contains a run, choose <strong>New run</strong> and then <strong>Run demo</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Keep account keys private.</strong> Never upload <code>accounts.json</code> or paste its contents into an issue, screenshot or chat. Anyone with access to this file can use the roles it contains.</p>
+</blockquote>
+<h3 id="check-the-demo-result">Check the demo result</h3>
+<p>Open <strong>History</strong> to check the inputs and policy. The first demo should show <strong>10,000</strong> employees in the approved roster, <strong>90</strong> employees flagged and <strong>240</strong> total findings. Multiple findings can refer to one employee. The generated run ID and time vary.</p>
+<figure class="history"><a aria-label="Open full-size image of PayRunMirror review history showing the synthetic roster, flagged count, findings and policy" href="docs/images/history.png"><img alt="PayRunMirror review history showing the synthetic roster, flagged count, findings and policy" src="docs/images/history.png"/></a><figcaption><strong>FIG. 12  </strong>PayRunMirror review history showing the synthetic roster, flagged count, findings and policy.</figcaption></figure>
+<p>Choose <strong>Findings</strong>, search for <code>E00001</code> and open the matching row. This example illustrates a missing payment. Compare the expected and actual values with the source records. Enter a reason in <strong>Decision and evidence</strong> before choosing an action.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correction needed</td>
+<td>A discrepancy needs a source correction. Correct it in the originating system and verify a new export.</td>
+</tr>
+<tr>
+<td>Accept variance</td>
+<td>Evidence explains a legitimate difference. The original values stay in the report.</td>
+</tr>
+<tr>
+<td>Reopen</td>
+<td>A previous decision needs another review.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PayRunMirror never transfers money or changes provider records.</strong> An accepted finding records a reviewer’s decision. It does not change an employee’s pay.</p>
+<h3 id="run-your-own-file-comparison">Run your own file comparison</h3>
+<p>Choose <strong>New run</strong>. The included files are in <a href="Source/PayRunMirror/examples/">the payroll examples folder</a>. Select <strong>March 2026</strong>. Keep the example settings at <strong>150%</strong> overtime, <strong>10%</strong> salary change threshold and <strong>0</strong> minor units of tolerance. These are test inputs. Choose your own authorized policy for any later evaluation.</p>
+<figure class="new-run"><a aria-label="Open full-size image of New run screen with four file selectors, reporting period and three comparison settings" href="docs/images/new-run.png"><img alt="New run screen with four file selectors, reporting period and three comparison settings" src="docs/images/new-run.png"/></a><figcaption><strong>FIG. 13  </strong>New run screen with four file selectors, reporting period and three comparison settings.</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Demo with differences</th>
+<th>Clean comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approved</td>
+<td><a href="Source/PayRunMirror/examples/approved.csv">approved.csv</a></td>
+<td><code>approved.csv</code></td>
+</tr>
+<tr>
+<td>Proposed</td>
+<td><a href="Source/PayRunMirror/examples/proposed.csv">proposed.csv</a></td>
+<td><code>parallel.csv</code></td>
+</tr>
+<tr>
+<td>Previous</td>
+<td><a href="Source/PayRunMirror/examples/previous.csv">previous.csv</a></td>
+<td>Leave empty</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td><a href="Source/PayRunMirror/examples/parallel.csv">parallel.csv</a></td>
+<td>Leave empty</td>
+</tr>
+<tr>
+<td>Expected result after <strong>Verify files</strong></td>
+<td>240 findings</td>
+<td>Zero findings</td>
+</tr>
+</tbody>
+</table></div>
+<p>The clean comparison deliberately uses the independently calculated file as the proposal. Leave both optional fields empty for that test. <code>expected.csv</code> is the demo answer key and should stay out of the upload form.</p>
+<h3 id="review-approve-and-export">Review, approve and export</h3>
+<ul>
+<li><strong>Reviewer</strong> checks the evidence for each variance. Refresh before making a decision if another reviewer may have edited the run.</li>
+<li><strong>Manager</strong> signs in with the value for <code>manager:lead</code>. Try approving the clean comparison with an explanatory note. Approval requires every finding to be accepted and locks the report.</li>
+<li><strong>Employee</strong> signs in with the value for <code>employee:E00001</code> to test a correction request on an open run. A new request creates a finding that blocks approval until reviewed.</li>
+<li><strong>CSV</strong> exports all findings, including rows hidden by filters. <strong>Full report</strong> exports JSON with policy, input hashes, findings and history. Retain evidence before a manager deletes a run. Do not sum across rules to estimate exposure because one error may trigger several checks.</li>
+</ul>
+<h2 data-id="06" id="data-formats">Data formats</h2>
+<h3 id="monthly-electricity-csv">Monthly electricity CSV</h3>
+<p>Use a UTF-8, comma-separated file with the exact header below. Keep the oldest month first, with one row for each consecutive calendar month. The web importer accepts up to 200,000 bytes and 360 months. Include at least 24 pre-upgrade months and one full post-upgrade month.</p>
+<pre><code class="language-csv">month,kwh,temp_c,occupancy_pct,hours,solar_kwh,rate_usd,kg_per_kwh
+2023-01,154242.61,2.55,69.54,291.9,0.0,0.136,0.12
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What to provide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>month</code></td>
+<td>Calendar month in <code>YYYY-MM</code> format</td>
+</tr>
+<tr>
+<td><code>kwh</code></td>
+<td>Gross site electricity including solar used on site</td>
+</tr>
+<tr>
+<td><code>temp_c</code></td>
+<td>Mean outdoor temperature in degrees Celsius</td>
+</tr>
+<tr>
+<td><code>occupancy_pct</code></td>
+<td>Comparable occupancy from 0 to 100</td>
+</tr>
+<tr>
+<td><code>hours</code></td>
+<td>Operating hours, up to the number of hours in the month</td>
+</tr>
+<tr>
+<td><code>solar_kwh</code></td>
+<td>Total on-site generation, zero if absent</td>
+</tr>
+<tr>
+<td><code>rate_usd</code></td>
+<td>Marginal electricity price in USD per kWh</td>
+</tr>
+<tr>
+<td><code>kg_per_kwh</code></td>
+<td>Grid emissions factor in kg CO₂e per kWh</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without storage, gross use equals grid imports plus generation minus exports. A drop in grid imports caused by solar can look like an efficiency improvement if you use the wrong meter boundary. Check the meter identity and floor area across the full period. Resolve missing readings instead of entering zeros. Record the source of each emissions factor.</p>
+<h3 id="payroll-csv">Payroll CSV</h3>
+<p>Use UTF-8, a single header row, up to 50,000 data rows and 12 MB per file. Preserve leading zeros and the case of employee IDs. IDs must begin with a letter or digit and contain at most 48 ASCII letters, digits, periods, underscores or hyphens. Leave personal names, bank details and tax identifiers out of the files.</p>
+<p><strong>Approved roster</strong></p>
+<pre><code class="language-csv">employee,period,source,currency,fx,base,bonus,deduction,minutes,hourly,leave
+</code></pre>
+<p><strong>Proposed, previous and parallel exports</strong></p>
+<pre><code class="language-csv">employee,period,currency,base,bonus,ot,deduction,net,leave
+</code></pre>
+<p>Use the current period for approved, proposed and parallel files. Previous uses the preceding calendar month. <code>source</code> is the contract currency, <code>currency</code> is the payment currency and <code>fx</code> is payment units per source unit. Use <code>1</code> for the same currency. Enter approved overtime and leave balances in whole minutes. <code>ot</code> is overtime pay in the proposed file.</p>
+<p>The engine rounds individual converted components half up to the currency precision. Differences are actual minus expected. A tolerance of 1 means one smallest currency unit, such as USD 0.01. Parallel comparisons check exact values. Consult the <a href="Source/PayRunMirror/README.md#import-contract">payroll import contract</a> for currency precision, allowed amounts and rule details.</p>
+<h2 data-id="07" id="backups">Backups</h2>
+<p>Close each app and its browser control dialog before copying data. Store backups in a private, access-controlled location. Keep the current copy until you have tested a restore using a disposable profile.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>What to back up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RetrofitDelta for Windows</td>
+<td>The entire <code>%LOCALAPPDATA%\RetrofitDelta\Data</code> folder, including <code>workspace.sqlite</code></td>
+</tr>
+<tr>
+<td>PayRunMirror for Windows</td>
+<td>The entire <code>%USERPROFILE%\.payrunmirror</code> folder, including <code>runs.db</code> and the private <code>accounts.json</code></td>
+</tr>
+<tr>
+<td>RetrofitDelta Field</td>
+<td>Export each saved visit as JSON and verify it on the PC before uninstalling. The phone app has no bulk restore feature.</td>
+</tr>
+</tbody>
+</table></div>
+<p>To restore a desktop copy, stop the application, preserve the existing folder separately, copy your verified backup back to the same location and reopen the same app version. Check a known building revision or test run before continuing. The Windows uninstallers leave user records and keys in place. Exports and separate backups also remain.</p>
+<p><strong>Privacy boundaries.</strong> These are local evaluation builds. The energy app has no user login. PayRunMirror’s role keys share a Windows profile. Application storage has no built-in encryption. Keep local services on loopback and protect devices, account files, notes and downloads. Use synthetic data until the relevant engineering, security and payroll owners approve a real deployment.</p>
+<h2 data-id="08" id="testing">Testing</h2>
+<h3 id="changes-in-113">Changes in 1.1.3</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What changed</th>
+<th>How to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field Pilot</td>
+<td>Long names and findings can be corrected before saving. The app previously kept only the first part.</td>
+<td>Paste a 101-letter building name. Saving and exporting should stop. Shorten the name to 100 letters and try again.</td>
+</tr>
+<tr>
+<td>Saved visits</td>
+<td>Duplicate checks compare the contents of a visit across different JSON formatting. Damaged trailing data and broken Unicode are rejected.</td>
+<td>Save the same visit twice, then change just the finding and save again. Expect two separate entries.</td>
+</tr>
+<tr>
+<td>RetrofitDelta</td>
+<td>The importer rejects malformed UTF-8 and invalid text in inspection files. The API rejects a Boolean floor area.</td>
+<td>Import a valid note. Select a damaged file. The first draft should remain intact.</td>
+</tr>
+<tr>
+<td>PayRunMirror</td>
+<td>The API requires integer review positions and versions. New timestamps retain microseconds.</td>
+<td>The regression suite checks that sending false as a position leaves the first finding untouched. It also checks two runs created within a single second.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Names are limited to 100 UTF-16 units and notes to 2,000 after trimming. Some characters, including many emoji, use two units. The phone rejects edits longer than 16,384 units in one field to bound draft size. Recheck older visits against your original notes. Text cut off by an earlier build cannot be restored automatically.</p>
+<h3 id="earlier-windows-fixes-in-111">Earlier Windows fixes in 1.1.1</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>How to check the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An empty optional payroll file could be ignored</td>
+<td>Select a zero-byte previous or parallel file. The form identifies it and stops the comparison. Leaving an optional slot unused still works.</td>
+</tr>
+<tr>
+<td>Damaged or duplicate account settings caused inconsistent sign-in behavior</td>
+<td>PayRunMirror checks the whole account file and reports a configuration problem before allowing access. Use unique IDs and distinct printable ASCII keys of at least 32 characters without leading or trailing spaces. Keep a backup before editing settings.</td>
+</tr>
+<tr>
+<td>An invalid inspection upload could erase work in progress</td>
+<td>Enter a manual draft, then try an invalid JSON file. The draft stays visible. A valid import replaces it.</td>
+</tr>
+<tr>
+<td>Unintended dates and ambiguous readings could be accepted</td>
+<td>The energy API now requires real calendar dates in YYYY-MM-DD form, rejects numeric timestamps and checks the UTF-8 file size before trimming. Use ASCII digits without underscores for meter readings.</td>
+</tr>
+<tr>
+<td>The energy preview could get out of sync with edited inputs</td>
+<td>Import inputs are disabled while the app reads a file or awaits the preview. Recheck the readings after a change.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-changed-in-field-pilot-112">What changed in Field Pilot 1.1.2</h3>
+<ul>
+<li>The app handles damaged draft fields individually so a wrong stored type does not block startup.</li>
+<li>It rejects non-text JSON values and invalid calendar dates when decoding saved visits.</li>
+<li>It ignores repeated file-picker responses if no export remains pending. Document writes run in the background. A provider that rejects the initial write mode can use the alternate mode for the newly created file.</li>
+<li>The <a href="Source/RetrofitDelta/android/app/src/main/java/org/retrofitdelta/field/DeviceCheck.kt">on-device checks</a> use synthetic data. The <a href="Source/RetrofitDelta/android/app/src/test/java/org/retrofitdelta/field/VisitTest.kt">Android test suite</a> includes picker cancellation, activity recreation, write failures, export retries, saved visits, draft recovery and diagnostic report privacy.</li>
+</ul>
+<p>The Windows package version covers the application scripts, compiled web assets and setup files. Individual Rust crate versions can differ from the installer version.</p>
+<p>The <a href="Verification/TEST-REPORT.md">test report</a> describes the packaged builds. The following results apply to the software supplied with this guide. The <a href="Verification/simulation.txt">simulation log</a> also covers 480 controlled energy experiments. Of these, 464 were fitted and 16 were rejected because the baseline could not distinguish the required effects. This is a synthetic benchmark, so it does not establish accuracy on real buildings.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Recorded result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python and Rust</td>
+<td>37 Python tests and 4 Rust tests passed across both projects</td>
+</tr>
+<tr>
+<td>Desktop web interfaces</td>
+<td>Local Chromium workflows passed using isolated test data</td>
+</tr>
+<tr>
+<td>Android activity</td>
+<td>18 tests per simulated API level (26, 30, 33, 34 and 35). All 90 executions passed.</td>
+</tr>
+<tr>
+<td>APK</td>
+<td>Signature schemes v2 and v3 and file alignment verified</td>
+</tr>
+<tr>
+<td>Windows installer contents</td>
+<td>3,588 extracted files matched staged files. Static checks covered 205 x64 binaries.</td>
+</tr>
+<tr>
+<td>Native Windows installation, desktop windows and physical Android behavior</td>
+<td>Still require device testing</td>
+</tr>
+</tbody>
+</table></div>
+<p>The desktop services ran on Linux with Linux-native dependencies. The Windows executable files have not been run on Windows here. The Android tests use Robolectric. The available checks do not establish production readiness.</p>
+<h3 id="collect-results-on-test-devices">Collect results on test devices</h3>
+<ol>
+<li>Follow <a href="DEVICE-TESTS.txt">DEVICE-TESTS.txt</a> on a test profile. Install both Windows apps and close them after the manual checks.</li>
+<li>Optionally copy the <strong>QA</strong> inspection exported by the phone into the extracted ZIP’s top folder as <code>phone-test.json</code>. Do not use a real inspection or the Alex sample for this check.</li>
+<li>Double-click <code>Verification\Check-Windows.cmd</code>. Open the generated <code>Device-results-*.txt</code> beside this README. The script checks installed files, shortcuts, uninstall entries and local services with temporary data.</li>
+<li>Developers with an already authorized Android test device and SDK Platform Tools can run <code>Verification\Check-Android.cmd</code>. Provide the full path to the trusted <code>adb.exe</code>. Review <code>Phone-results-*.txt</code>. The check compares the installed APK hash, launches the app and checks which activity is in front.</li>
+<li>Record any <strong>FAIL</strong> or <strong>SKIPPED</strong> result and what you saw. A skipped step remains unverified. Review reports before sharing. Include the app version, OS version, exact step and error text, with credentials and real data removed.</li>
+</ol>
+<h2 data-id="09" id="troubleshooting">Troubleshooting</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What happened</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Readme images are missing</td>
+<td>Extract the entire ZIP. Keep <code>docs/images</code> next to the guide in its original folder structure. Open <code>README.html</code> locally.</td>
+</tr>
+<tr>
+<td>Windows cannot verify the publisher</td>
+<td>The installers are unsigned. Confirm the source and hashes. Follow your device policy and do not disable security controls.</td>
+</tr>
+<tr>
+<td>Desktop opens blank or printing fails</td>
+<td>Close the app, then use its <strong>in browser</strong> shortcut. If needed, have your administrator check WebView2.</td>
+</tr>
+<tr>
+<td>Startup fails</td>
+<td>Confirm extraction and installation completed. Check <code>%LOCALAPPDATA%\RetrofitDelta\startup.log</code> or <code>%LOCALAPPDATA%\PayRunMirror\startup.log</code> locally.</td>
+</tr>
+<tr>
+<td>A saved building disappeared</td>
+<td>Select <strong>My buildings</strong>. Check the Windows profile and whether you launched the installed or source edition. Their energy databases are separate.</td>
+</tr>
+<tr>
+<td>Energy import is rejected</td>
+<td>Compare the header with <code>harbor.csv</code>. Check missing months, units, the upgrade month and baseline length. A climate condition missing from the baseline may require more history.</td>
+</tr>
+<tr>
+<td>The field note belongs to another building</td>
+<td>Check the name and city in the desktop report. Return to the phone and export the correct visit. A name alone cannot distinguish two sites with identical names.</td>
+</tr>
+<tr>
+<td>PayRunMirror rejects the key</td>
+<td>Open the account file for the current user. Copy only the requested role’s value. Check for quotation marks or extra spaces.</td>
+</tr>
+<tr>
+<td>Payroll totals differ from the demo</td>
+<td>Check the four file positions, March 2026 period, February previous file, policy settings and search filters. Use all four files for the 240-finding comparison.</td>
+</tr>
+<tr>
+<td>Two Field icons appear</td>
+<td>Open <strong>RetrofitDelta Field Pilot</strong> for this build. The original Field app keeps its own visits. Export them before considering removal.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-id="10" id="source-code">Source code</h2>
+<h3 id="where-to-find-everything">Where to find everything</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Folder or file</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Windows</code> and <code>Android</code></td>
+<td>Two Windows x64 installers and the RetrofitDelta Field APK</td>
+</tr>
+<tr>
+<td><a href="Source/RetrofitDelta/README.md">RetrofitDelta</a></td>
+<td>Python API and model, Rust feature calculations, TypeScript and React UI, Kotlin app, Tauri desktop shell, examples and tests</td>
+</tr>
+<tr>
+<td><a href="Source/PayRunMirror/README.md">PayRunMirror</a></td>
+<td>Python API and import validation, Rust payroll engine, TypeScript and React UI, Tauri shell, examples and tests</td>
+</tr>
+<tr>
+<td><a href="Source/packaging/BUILD.md">Packaging</a></td>
+<td>Windows staging scripts, runtime setup, NSIS installer and Android build notes</td>
+</tr>
+<tr>
+<td><a href="Verification/TEST-REPORT.md">Verification</a></td>
+<td>Test results, payload hashes and device-check scripts</td>
+</tr>
+<tr>
+<td><code>Notices</code></td>
+<td>Included dependency and runtime notices. Review component licenses before redistributing.</td>
+</tr>
+<tr>
+<td><code>docs/images</code></td>
+<td>Nine interface images and four diagrams, plus editable SVG copies of the diagrams</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="run-from-source-on-windows">Run from source on Windows</h3>
+<p>These commands are for developers. The packaged installers already include the runtimes. Start each command block from the extracted ZIP root, in a separate PowerShell window. Source setup downloads dependencies on first use.</p>
+<p><strong>RetrofitDelta</strong> needs Python 3.12 with pip and the Windows launcher. The supplied web bundle runs without Node.js. A NumPy implementation is available when the Rust feature engine is absent.</p>
+<pre><code class="language-powershell">Set-Location .\Source\RetrofitDelta
+.\start.bat
+</code></pre>
+<p>The source server uses <code>http://127.0.0.1:8765/</code>. See <a href="Source/RetrofitDelta/docs/DEVELOPMENT.md">development instructions</a> for building the Rust engine, React interface, Kotlin app and optional PostgreSQL configuration.</p>
+<p><strong>PayRunMirror</strong> source setup needs Python 3.12, stable Rust with Cargo and a suitable linker. The usual Windows MSVC setup requires C++ build tools and the Windows SDK. Use a disposable Windows profile or a separate test directory to keep developer accounts apart from installed data.</p>
+<pre><code class="language-powershell">Set-Location .\Source\PayRunMirror
+$env:PM_HOME = Join-Path $env:LOCALAPPDATA 'PayRunMirror-Source-Test'
+.\Start-Windows.cmd
+</code></pre>
+<p>Open <code>http://127.0.0.1:8787/</code>. The account file for this example is under <code>%LOCALAPPDATA%\PayRunMirror-Source-Test</code>. End either development server with <strong>Ctrl+C</strong> in its terminal.</p>
+<h3 id="how-the-components-fit-together">How the components fit together</h3>
+<p>Both Windows shells start a loopback service, wait for it to report a port and open the local interface. Each installed app uses SQLite. PostgreSQL settings are for separate source deployments. Changing a database setting does not move existing data.</p>
+<ul>
+<li><strong>Energy</strong> validates the monthly CSV, constructs weather and operating features, fits the baseline with SciPy, stores building revisions and uses DuckDB to summarize monthly results. The Android app exchanges one JSON note at a time.</li>
+<li><strong>Payroll</strong> normalizes approved and proposed CSV files, sends the comparison to the Rust engine and stores findings, source hashes and review history. DuckDB can summarize an exported CSV using <code>analytics.py</code>.</li>
+</ul>
+<p>For build prerequisites and regression tests, see the <a href="Source/RetrofitDelta/docs/TESTING.md">energy test record</a>, <a href="Source/PayRunMirror/TESTING.md">payroll test record</a> and <a href="Source/packaging/BUILD.md">packaging guide</a>. Private signing keys, user databases and external SDKs are excluded.</p>
+<p><a href="#installation">Back to installation</a> · <a href="START-HERE.txt">Quick-start text</a> · <a href="DEVICE-TESTS.txt">Device checklist</a></p></main></div></body></html>

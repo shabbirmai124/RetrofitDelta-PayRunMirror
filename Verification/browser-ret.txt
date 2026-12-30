@@ -1,0 +1,4 @@
+PASS  Demo analytics, filtering and uncertainty
+PASS  Scenarios, CSV validation, preview and import
+PASS  Android JSON import, revision history, CSV, JSON and PDF exports
+PASS  Mobile layout, menu, delete confirmation and empty state

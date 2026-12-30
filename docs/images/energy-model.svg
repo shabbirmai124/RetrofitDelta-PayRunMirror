@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 686" width="1000" height="686" role="img"><title>How Harbor Point savings are estimated</title><rect width="1000" height="686" fill="#f4f7f9"/>
+<text x="42" y="44" text-anchor="start" fill="#076851" font-family="Arial, sans-serif" font-size="17" font-weight="700" data-limit="860">02   /   RETROFITDELTA</text>
+<text x="42" y="93" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="37" font-weight="700" data-limit="920">How Harbor Point savings are estimated</text>
+<rect x="40" y="126" width="296" height="130" rx="14" fill="#ffffff"/>
+<rect x="60" y="145" width="40" height="5" rx="2" fill="#076851"/>
+<text x="60" y="180" text-anchor="start" fill="#076851" font-family="Arial, sans-serif" font-size="22" font-weight="700" data-limit="260">24 months</text>
+<text x="60" y="211" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="265">Before the upgrade</text>
+<text x="60" y="236" text-anchor="start" fill="#49616d" font-family="Arial, sans-serif" font-size="18" font-weight="400" data-limit="264">Jan 2023 to Dec 2024</text>
+<rect x="352" y="126" width="296" height="130" rx="14" fill="#ffffff"/>
+<rect x="372" y="145" width="40" height="5" rx="2" fill="#076851"/>
+<text x="372" y="180" text-anchor="start" fill="#076851" font-family="Arial, sans-serif" font-size="22" font-weight="700" data-limit="260">12 months</text>
+<text x="372" y="211" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="265">After the upgrade</text>
+<text x="372" y="236" text-anchor="start" fill="#49616d" font-family="Arial, sans-serif" font-size="18" font-weight="400" data-limit="264">Jan to Dec 2025</text>
+<rect x="664" y="126" width="296" height="130" rx="14" fill="#ffffff"/>
+<rect x="684" y="145" width="40" height="5" rx="2" fill="#076851"/>
+<text x="684" y="180" text-anchor="start" fill="#076851" font-family="Arial, sans-serif" font-size="22" font-weight="700" data-limit="260">Site conditions</text>
+<text x="684" y="211" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="265">Monthly inputs</text>
+<text x="684" y="236" text-anchor="start" fill="#49616d" font-family="Arial, sans-serif" font-size="18" font-weight="400" data-limit="264">Weather, hours and use</text>
+<path stroke="#076851" d="M188 256v25H812V256 M500 256v44" stroke-width="2.5" fill="none"/>
+<path fill="#076851" d="M491 295h18l-9 11z"/>
+<rect x="40" y="310" width="920" height="78" rx="14" fill="#ffffff"/>
+<rect x="56" y="322" width="222" height="54" rx="10" fill="#d0f5df"/>
+<text x="167" y="356" text-anchor="middle" fill="#076851" font-family="Arial, sans-serif" font-size="20" font-weight="700" data-limit="210">Rust + SciPy</text>
+<text x="304" y="357" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="23" font-weight="600" data-limit="641">Create seven features and fit pre-upgrade data</text>
+<path stroke="#076851" d="M500 388v28" stroke-width="2.5" fill="none"/>
+<path fill="#076851" d="M491 412h18l-9 11z"/>
+<rect x="40" y="428" width="920" height="78" rx="14" fill="#ffffff"/>
+<rect x="56" y="440" width="222" height="54" rx="10" fill="#d0f5df"/>
+<text x="167" y="474" text-anchor="middle" fill="#076851" font-family="Arial, sans-serif" font-size="20" font-weight="700" data-limit="210">Python</text>
+<text x="304" y="475" text-anchor="start" fill="#142e39" font-family="Arial, sans-serif" font-size="23" font-weight="600" data-limit="641">Subtract actual use from the adjusted baseline</text>
+<path stroke="#076851" d="M500 506v28" stroke-width="2.5" fill="none"/>
+<path fill="#076851" d="M491 530h18l-9 11z"/>
+<rect x="40" y="546" width="920" height="116" rx="14" fill="#076851"/>
+<text x="62" y="588" text-anchor="start" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="700" data-limit="224">Harbor Point</text>
+<path stroke="#076851" d="M270 568v72" stroke-width="2.5" fill="none"/>
+<text x="292" y="592" text-anchor="start" fill="white" font-family="Arial, sans-serif" font-size="23" font-weight="700" data-limit="651">311,490 kWh estimated savings  ·  22.0%</text>
+<text x="292" y="627" text-anchor="start" fill="white" font-family="Arial, sans-serif" font-size="20" font-weight="400" data-limit="651">95% prediction interval of 277,923 to 345,056 kWh</text></svg>

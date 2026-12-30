@@ -1,0 +1,18 @@
+test_analytics (test_payroll.Engine.test_analytics) ... ok
+test_canceling_errors (test_payroll.Engine.test_canceling_errors) ... ok
+test_expected_amounts (test_payroll.Engine.test_expected_amounts) ... ok
+test_full_oracle (test_payroll.Engine.test_full_oracle) ... ok
+test_half_cent (test_payroll.Engine.test_half_cent) ... ok
+test_history_only_employee (test_payroll.Engine.test_history_only_employee) ... ok
+test_invalid (test_payroll.Engine.test_invalid) ... ok
+test_unapproved_and_currency (test_payroll.Engine.test_unapproved_and_currency) ... ok
+test_bad_account_configuration (test_payroll.Workflow.test_bad_account_configuration) ... ok
+test_duplicate_account_names (test_payroll.Workflow.test_duplicate_account_names) ... ok
+test_reject_coerced_review_coordinates (test_payroll.Workflow.test_reject_coerced_review_coordinates) ... ok
+test_subsecond_run_order (test_payroll.Workflow.test_subsecond_run_order) ... ok
+test_workflow (test_payroll.Workflow.test_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.636s
+
+OK

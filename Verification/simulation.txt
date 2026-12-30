@@ -1,0 +1,5 @@
+Change | Fitted | Rejected | Mean absolute error (pp) | Coverage
+  -10% |    116 |        4 |                    0.687 |   97.4%
+    0% |    116 |        4 |                    0.687 |   97.4%
+   15% |    116 |        4 |                    0.687 |   97.4%
+   30% |    116 |        4 |                    0.687 |   97.4%

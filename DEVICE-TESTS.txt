@@ -1,0 +1,89 @@
+Phone test for Field Pilot 1.1.3
+
+The Android check works without a PC. Use a physical Android 8 or newer phone
+where installation of a locally test-signed APK is permitted. Install
+Android/RetrofitDelta-Field.apk. Keep the older Field app if it holds visits.
+For Pilot 1.1.2, export backups and update in place. Verify the old visits
+are still available. Field 1.1.1 has independent storage. No data migrates
+from it automatically. Try pasting 101 letters into the building name.
+Confirm you can still see the last letter and cannot save until corrected.
+
+Open RetrofitDelta Field Pilot, then tap Run device check and Save report.
+Choose a private folder. Confirm RetrofitDelta-device-check.json opens.
+The report has no visits, payroll records or device IDs. The checks do not
+prove a physical device was used. Include the model and Android version
+separately if reporting a failure. No automatic upload takes place.
+
+With airplane mode on, follow the sample in step 2. Try rotating the phone,
+cancelling the file picker, retrying export and reopening the app. Confirm
+the exported JSON still matches the saved visit. Use synthetic data only.
+The phone report and inspection JSON are different files.
+
+Combined desktop and device checks
+
+These checks still need a Windows PC and Android device. Use test profiles,
+keep backups and follow your organization’s policy for unsigned test software.
+Extract the ZIP to a writable local folder. The desktop apps include Python and
+the Rust engines. No separate developer tools are needed for the normal checks.
+
+1. Windows 10 or 11 x64
+
+Read START-HERE.txt and install both EXEs from Windows. Open each app from
+the Start menu. Confirm the desktop window loads. Close it and try its separate
+browser shortcut. Check an export, close the app, reopen it and verify saved
+test data. In PayRunMirror the demo should find 240 issues across 90 employees.
+RetrofitDelta should show six demo buildings. Use the Harbor Point import
+instructions in START-HERE.txt for an editable building.
+
+2. Android 8 or later
+
+Back up existing field visits first. Install Android\RetrofitDelta-Field.apk
+on an authorized test device. Verify that Field Pilot 1.1.3 opens and can save
+the following synthetic example offline. Keep the default date.
+
+Building name    Harbor Point
+Inspector        QA
+Equipment        HVAC
+Finding          Observed
+Inspection notes Checked fan B2
+
+Save twice. Check that only one copy is stored. Reopen the app, check the
+draft and Saved visits, then cancel an export and try again. Save as JSON.
+Transfer only the synthetic file to the extracted ZIP folder on Windows
+and rename the file phone-test.json. Check that the extension is not doubled.
+Use Record inspection in the imported Harbor Point building to read the
+same file in the desktop app. Save it, close and reopen the app, then verify
+the inspection appears. Delete only your test visit on the phone and check
+that the exported file remains.
+
+3. Automated desktop check
+
+Close both apps, then double-click Verification\Check-Windows.cmd. Allow
+several minutes. This checks package hashes, expected installed files, Start
+menu entries, uninstall registration, local services and temporary test data.
+If present, phone-test.json must match the above synthetic note. The checker
+tests its contents in a temporary database. A file alone cannot prove its origin.
+Read Device-results-*.txt in the extracted folder. SKIPPED is not a pass.
+A redirected Start menu or nonstandard install location may need manual checking.
+
+4. Optional Android launch check for developers
+
+Only if you already use Android SDK Platform Tools with an authorized test
+device, unlock it, connect just that device and run Verification\Check-Android.cmd
+from the PC. Supply the full local adb.exe path. The check compares the installed
+APK hash, starts the activity and checks foreground state after three seconds.
+It does not install apps or modify visits. Android device restrictions and
+different system output formats can make this check inconclusive. Read
+Phone-results-*.txt. Manual checks still apply. No ADB setup is needed for step 2.
+
+5. Check removal and record results
+
+Only on a disposable Windows profile, close the applications and uninstall
+both using Installed apps. Confirm shortcuts are removed. Local account keys
+and databases are intentionally retained. If testing a reinstall, verify that
+saved test data reopens. Do not uninstall an Android app with unexported visits.
+
+Record the OS versions, individual steps tried, expected and observed behavior,
+and any errors. Inspect the generated reports before sharing. Never include
+accounts.json, password files, payroll records, real inspection notes or raw
+device dumps. No results are uploaded automatically.

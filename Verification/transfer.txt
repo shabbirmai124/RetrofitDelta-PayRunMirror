@@ -1,0 +1,5 @@
+Host-side integration using Kotlin-generated synthetic records
+RetrofitDelta passed all six native-engine baseline checks.
+Inspection save and readback passed.
+RetrofitDelta service exited when the launcher pipe closed.
+Kotlin export to SQLite passed after restart with Bangla, emoji, newline, quotes and leap day.
