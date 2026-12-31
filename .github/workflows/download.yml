@@ -1,0 +1,23 @@
+name: Publish PayRunMirror for Windows
+on:
+  push:
+    branches: [payrunmirror-downloads]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Publish verified installer and confirm anonymous download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release create payrunmirror-v1.1.5 --target "$GITHUB_SHA" --latest=false --title 'PayRunMirror 1.1.5 for Windows x64' --notes-file README.md PayRunMirror-Setup-x64.exe SHA256SUMS.txt
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/payrunmirror-v1.1.5"
+          curl -qfsSL --retry 4 --retry-all-errors "$url/PayRunMirror-Setup-x64.exe" -o "$RUNNER_TEMP/installer.exe"
+          cmp "$RUNNER_TEMP/installer.exe" PayRunMirror-Setup-x64.exe
+          curl -qfsSL --retry 4 --retry-all-errors "$url/SHA256SUMS.txt" | cmp - SHA256SUMS.txt
